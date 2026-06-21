@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Админ-панель — ABZAKOVO24</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-admin="true">
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">🏔️</span>
+        ABZAKOVO<span class="logo__badge">24</span>
+      </a>
+      <span class="admin-header-label">Админ-панель</span>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container container--narrow">
+
+      <div id="admin-login" class="admin-login">
+        <h1 class="section__title">Вход в админ-панель</h1>
+        <p class="section__desc" style="margin-bottom:24px">PIN по умолчанию: <code>2468</code></p>
+        <form id="login-form" class="admin-login__form">
+          <div class="form-group">
+            <label for="admin-pin">PIN-код</label>
+            <input class="form-input" type="password" id="admin-pin" inputmode="numeric" maxlength="8" required autofocus>
+          </div>
+          <p id="login-error" class="form-error" style="display:block;color:var(--color-error);margin-bottom:12px"></p>
+          <button class="btn btn--primary btn--full" type="submit">Войти</button>
+        </form>
+      </div>
+
+      <div id="admin-panel" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-tabs">
+            <button class="admin-tab admin-tab--active" type="button" data-admin-tab="applications">Заявки</button>
+            <button class="admin-tab" type="button" data-admin-tab="feedback">Обратная связь</button>
+            <button class="admin-tab" type="button" data-admin-tab="catalog">Каталог</button>
+            <button class="admin-tab" type="button" data-admin-tab="settings">Настройки</button>
+          </div>
+          <button class="btn btn--outline btn--sm" type="button" id="admin-logout">Выйти</button>
+        </div>
+
+        <div class="admin-panel admin-panel--active" data-admin-panel="applications">
+          <h2 class="footer__title">Заявки на аренду</h2>
+          <div id="applications-list" class="admin-list"></div>
+        </div>
+
+        <div class="admin-panel" data-admin-panel="feedback">
+          <h2 class="footer__title">Обратная связь</h2>
+          <div id="feedback-list" class="admin-list"></div>
+        </div>
+
+        <div class="admin-panel" data-admin-panel="catalog">
+          <div class="admin-toolbar" style="margin-bottom:20px">
+            <h2 class="footer__title" style="margin:0">Каталог</h2>
+            <button class="btn btn--outline btn--sm" type="button" id="reset-catalog">Сбросить</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Название</th>
+                  <th>Цена/сутки</th>
+                  <th>Остаток</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="catalog-admin-list"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:16px">
+            <select id="edit-item-select" class="form-select" style="max-width:300px;display:inline-block"></select>
+            <button class="btn btn--primary btn--sm" type="button" id="open-edit-modal">Редактировать</button>
+          </div>
+        </div>
+
+        <div class="admin-panel" data-admin-panel="settings">
+          <h2 class="footer__title">Настройки</h2>
+          <div class="rules-highlight" style="margin-bottom:24px">
+            ⚠️ Токен Telegram в браузере виден пользователям — для production используйте серверный прокси.
+            Создайте бота через <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>,
+            получите Chat ID через <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a>.
+          </div>
+          <form id="settings-form">
+            <div class="form-group">
+              <label for="telegramBotToken">Telegram Bot Token</label>
+              <input class="form-input" type="text" id="telegramBotToken" name="telegramBotToken" placeholder="123456:ABC-DEF...">
+            </div>
+            <div class="form-group">
+              <label for="telegramChatId">Telegram Chat ID</label>
+              <input class="form-input" type="text" id="telegramChatId" name="telegramChatId" placeholder="-1001234567890">
+            </div>
+            <div class="form-group">
+              <label for="notifyEmail">Email для уведомлений</label>
+              <input class="form-input" type="email" id="notifyEmail" name="notifyEmail">
+            </div>
+            <div class="form-group">
+              <label for="adminPin">PIN администратора</label>
+              <input class="form-input" type="password" id="adminPin" name="adminPin" minlength="4" maxlength="8">
+            </div>
+            <div class="hero__actions">
+              <button class="btn btn--primary" type="submit">Сохранить</button>
+              <button class="btn btn--outline" type="button" id="test-telegram">Тест Telegram</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="modal-overlay admin-edit-modal" id="catalog-edit-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title">Редактировать позицию</h2>
+        <button class="modal__close" type="button" data-modal-close>×</button>
+      </div>
+      <form id="catalog-edit-form">
+        <input type="hidden" name="itemId">
+        <div class="form-group">
+          <label>Название</label>
+          <input class="form-input" name="name" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Цена/сутки (₽)</label>
+            <input class="form-input" type="number" name="pricePerDay" min="0" required>
+          </div>
+          <div class="form-group">
+            <label>Залог (₽)</label>
+            <input class="form-input" type="number" name="deposit" min="0" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Остаток (шт.)</label>
+          <input class="form-input" type="number" name="available" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Описание</label>
+          <textarea class="form-textarea" name="description"></textarea>
+        </div>
+        <button class="btn btn--primary btn--full" type="submit">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/telegram.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/sw-register.js"></script>
+</body>
+</html>
