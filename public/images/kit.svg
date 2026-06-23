@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Kit">
+  <rect width="600" height="400" fill="#0c4a6e"/>
+  <polygon points="0,220 180,100 360,180 600,120 600,400 0,400" fill="#e2e8f0"/>
+  <rect x="160" y="130" width="12" height="140" rx="3" fill="#ef4444" transform="rotate(-20 166 200)"/>
+  <rect x="420" y="130" width="12" height="140" rx="3" fill="#3b82f6" transform="rotate(20 426 200)"/>
+  <rect x="270" y="140" width="60" height="130" rx="30" fill="#06b6d4" transform="rotate(10 300 205)"/>
+  <circle cx="300" cy="110" r="28" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <text x="300" y="365" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="22" font-weight="700">KIT</text>
+</svg>
